@@ -157,7 +157,19 @@ public class TrainApp {
         System.out.println("\n--- UC17: Arrays.sort() ---");
         String[] bogieNames = {"Sleeper", "First Class", "AC Chair", "General"};
         Arrays.sort(bogieNames);
-        System.out.println("Alphabetically sorted names: " + Arrays.toString(bogieNames));    }
+        System.out.println("Alphabetically sorted names: " + Arrays.toString(bogieNames));
+        // === UC18: Linear Search ===
+        System.out.println("\n--- UC18: Linear Search ---");
+        String[] searchIds = {"BOG-101", "BOG-202", "BOG-303"};
+        String searchKey = "BOG-202";
+        boolean foundLinear = false;
+        for (String id : searchIds) {
+            if (id.equals(searchKey)) {
+                foundLinear = true;
+                break;
+            }
+        }
+        System.out.println("Linear Search - Found " + searchKey + ": " + foundLinear);    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
