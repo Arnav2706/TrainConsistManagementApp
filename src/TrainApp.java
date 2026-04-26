@@ -98,7 +98,15 @@ public class TrainApp {
                 .filter(b -> b.type.equals("Passenger"))
                 .map(b -> b.capacity)
                 .reduce(0, Integer::sum);
-        System.out.println("Total Passenger Seats: " + totalSeats);    }
+        System.out.println("Total Passenger Seats: " + totalSeats);
+        // === UC11: Regex Validation ===
+        System.out.println("\n--- UC11: Regex Validation ---");
+        String trainId = "TRN-1234";
+        String cargoCode = "PET-AB";
+        Pattern trainIdPattern = Pattern.compile("TRN-\\d{4}");
+        Pattern cargoCodePattern = Pattern.compile("PET-[A-Z]{2}");
+        System.out.println("Train ID valid: " + trainIdPattern.matcher(trainId).matches());
+        System.out.println("Cargo Code valid: " + cargoCodePattern.matcher(cargoCode).matches());    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
