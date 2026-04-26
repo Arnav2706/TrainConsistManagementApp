@@ -139,7 +139,20 @@ public class TrainApp {
             System.out.println("Exception caught: " + e.getMessage());
         } finally {
             System.out.println("Cargo assignment operation finalized.");
-        }    }
+        }
+        // === UC16: Bubble Sort ===
+        System.out.println("\n--- UC16: Bubble Sort ---");
+        int[] capacities = {72, 24, 60, 90};
+        for (int i = 0; i < capacities.length - 1; i++) {
+            for (int j = 0; j < capacities.length - 1 - i; j++) {
+                if (capacities[j] > capacities[j + 1]) {
+                    int temp = capacities[j];
+                    capacities[j] = capacities[j + 1];
+                    capacities[j + 1] = temp;
+                }
+            }
+        }
+        System.out.println("Bubble Sorted Capacities: " + Arrays.toString(capacities));    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
