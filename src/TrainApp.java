@@ -106,7 +106,16 @@ public class TrainApp {
         Pattern trainIdPattern = Pattern.compile("TRN-\\d{4}");
         Pattern cargoCodePattern = Pattern.compile("PET-[A-Z]{2}");
         System.out.println("Train ID valid: " + trainIdPattern.matcher(trainId).matches());
-        System.out.println("Cargo Code valid: " + cargoCodePattern.matcher(cargoCode).matches());    }
+        System.out.println("Cargo Code valid: " + cargoCodePattern.matcher(cargoCode).matches());
+        // === UC12: Safety Compliance (allMatch) ===
+        System.out.println("\n--- UC12: Safety Compliance ---");
+        List<GoodsBogie> goodsBogies = Arrays.asList(
+                new GoodsBogie("Cylindrical", "Petroleum"),
+                new GoodsBogie("Rectangular", "Coal")
+        );
+        boolean isSafe = goodsBogies.stream()
+                .allMatch(g -> !g.shape.equals("Cylindrical") || g.cargo.equals("Petroleum"));
+        System.out.println("Train is safety compliant: " + isSafe);    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
