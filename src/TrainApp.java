@@ -169,7 +169,25 @@ public class TrainApp {
                 break;
             }
         }
-        System.out.println("Linear Search - Found " + searchKey + ": " + foundLinear);    }
+        System.out.println("Linear Search - Found " + searchKey + ": " + foundLinear);
+        // === UC19: Binary Search ===
+        System.out.println("\n--- UC19: Binary Search ---");
+        Arrays.sort(searchIds);
+        int low = 0, high = searchIds.length - 1;
+        boolean foundBinary = false;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int cmp = searchIds[mid].compareTo(searchKey);
+            if (cmp == 0) {
+                foundBinary = true;
+                break;
+            } else if (cmp < 0) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        System.out.println("Binary Search - Found " + searchKey + ": " + foundBinary);    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
