@@ -187,7 +187,17 @@ public class TrainApp {
                 high = mid - 1;
             }
         }
-        System.out.println("Binary Search - Found " + searchKey + ": " + foundBinary);    }
+        System.out.println("Binary Search - Found " + searchKey + ": " + foundBinary);
+        // === UC20: Exception Handling During Search ===
+        System.out.println("\n--- UC20: Exception Handling in Search ---");
+        List<String> emptySearchList = new ArrayList<>();
+        try {
+            if (emptySearchList.isEmpty()) {
+                throw new IllegalStateException("Cannot search: Bogie list is empty.");
+            }
+        } catch (IllegalStateException e) {
+            System.out.println("Error: " + e.getMessage());
+        }    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
