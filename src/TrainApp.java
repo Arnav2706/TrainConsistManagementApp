@@ -28,5 +28,17 @@ public class TrainApp {
         uniqueBogieIds.add("BOG-101");
         uniqueBogieIds.add("BOG-102");
         uniqueBogieIds.add("BOG-101"); // Duplicate
-        System.out.println("Unique Bogie IDs: " + uniqueBogieIds);    }
+        System.out.println("Unique Bogie IDs: " + uniqueBogieIds);
+        // === UC4: LinkedList (Ordered Bogie IDs) ===
+        System.out.println("\n--- UC4: LinkedList ---");
+        LinkedList<String> consistList = new LinkedList<>();
+        consistList.add("Engine");
+        consistList.add("Sleeper");
+        consistList.add("AC");
+        consistList.add("Cargo");
+        consistList.add("Guard");
+        consistList.add(2, "Pantry Car");
+        consistList.removeFirst();
+        consistList.removeLast();
+        System.out.println("Ordered Train Consist: " + consistList);    }
 }
