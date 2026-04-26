@@ -11,5 +11,9 @@ public class TrainApp {
             e.printStackTrace();
         }
     }
-    public static void runAllUseCases() throws Exception {    }
+    public static void runAllUseCases() throws Exception {
+        // === UC1 & UC2: ArrayList Operations ===
+        System.out.println("\n--- UC1 & UC2: ArrayList ---");
+        List<String> passengerBogies = new ArrayList<>();
+        System.out.println("Initial bogie count: " + passengerBogies.size());    }
 }
