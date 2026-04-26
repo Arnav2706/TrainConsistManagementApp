@@ -115,7 +115,22 @@ public class TrainApp {
         );
         boolean isSafe = goodsBogies.stream()
                 .allMatch(g -> !g.shape.equals("Cylindrical") || g.cargo.equals("Petroleum"));
-        System.out.println("Train is safety compliant: " + isSafe);    }
+        System.out.println("Train is safety compliant: " + isSafe);
+        // === UC13: Performance Comparison ===
+        System.out.println("\n--- UC13: Performance Comparison ---");
+        long startLoop = System.nanoTime();
+        int loopCount = 0;
+        for (Bogie b : bogieObjects) {
+            if (b.capacity > 50) loopCount++;
+        }
+        long endLoop = System.nanoTime();
+
+        long startStream = System.nanoTime();
+        long streamCount = bogieObjects.stream().filter(b -> b.capacity > 50).count();
+        long endStream = System.nanoTime();
+
+        System.out.println("Loop time (ns): " + (endLoop - startLoop));
+        System.out.println("Stream time (ns): " + (endStream - startStream));    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
