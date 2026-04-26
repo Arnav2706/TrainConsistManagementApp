@@ -130,7 +130,16 @@ public class TrainApp {
         long endStream = System.nanoTime();
 
         System.out.println("Loop time (ns): " + (endLoop - startLoop));
-        System.out.println("Stream time (ns): " + (endStream - startStream));    }
+        System.out.println("Stream time (ns): " + (endStream - startStream));
+        // === UC15: Safe Cargo Assignment (try-catch-finally) ===
+        System.out.println("\n--- UC15: Safe Cargo Assignment ---");
+        try {
+            assignCargo("Rectangular", "Petroleum");
+        } catch (CargoSafetyException e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        } finally {
+            System.out.println("Cargo assignment operation finalized.");
+        }    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
