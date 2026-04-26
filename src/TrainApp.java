@@ -70,7 +70,13 @@ public class TrainApp {
             // new Bogie("Invalid", "Passenger", 0); // Would throw exception
         } catch (InvalidCapacityException e) {
             System.out.println("Error: " + e.getMessage());
-        }    }
+        }
+        // === UC7: Comparator ===
+        System.out.println("\n--- UC7: Sort Bogies by Capacity ---");
+        List<Bogie> sortedBogies = new ArrayList<>(bogieObjects);
+        sortedBogies.sort(Comparator.comparingInt(b -> b.capacity));
+        System.out.println("Sorted by capacity:");
+        sortedBogies.forEach(b -> System.out.println(b.name + " (" + b.capacity + ")"));    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
