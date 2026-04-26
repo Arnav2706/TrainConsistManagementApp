@@ -21,5 +21,12 @@ public class TrainApp {
         System.out.println("After adding: " + passengerBogies);
         passengerBogies.remove("AC Chair");
         System.out.println("Contains 'Sleeper'? " + passengerBogies.contains("Sleeper"));
-        System.out.println("Final ArrayList: " + passengerBogies);    }
+        System.out.println("Final ArrayList: " + passengerBogies);
+        // === UC3: HashSet (Unique Bogie IDs) ===
+        System.out.println("\n--- UC3: HashSet ---");
+        Set<String> uniqueBogieIds = new HashSet<>();
+        uniqueBogieIds.add("BOG-101");
+        uniqueBogieIds.add("BOG-102");
+        uniqueBogieIds.add("BOG-101"); // Duplicate
+        System.out.println("Unique Bogie IDs: " + uniqueBogieIds);    }
 }
