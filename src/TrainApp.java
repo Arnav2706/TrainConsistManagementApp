@@ -83,7 +83,15 @@ public class TrainApp {
                 .filter(b -> b.capacity > 60)
                 .collect(Collectors.toList());
         System.out.println("High Capacity Bogies (>60): ");
-        highCapacityBogies.forEach(b -> System.out.println(b.name));    }
+        highCapacityBogies.forEach(b -> System.out.println(b.name));
+        // === UC9: Grouping by Type ===
+        System.out.println("\n--- UC9: Group by Type ---");
+        bogieObjects.add(new Bogie("Cargo A", "Goods", 0));
+        Map<String, List<Bogie>> groupedBogies = bogieObjects.stream()
+                .collect(Collectors.groupingBy(b -> b.type));
+        for (String type : groupedBogies.keySet()) {
+            System.out.println(type + ": " + groupedBogies.get(type).stream().map(b -> b.name).collect(Collectors.toList()));
+        }    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
