@@ -91,7 +91,14 @@ public class TrainApp {
                 .collect(Collectors.groupingBy(b -> b.type));
         for (String type : groupedBogies.keySet()) {
             System.out.println(type + ": " + groupedBogies.get(type).stream().map(b -> b.name).collect(Collectors.toList()));
-        }    }
+        }
+        // === UC10: Reduce (Total Seats) ===
+        System.out.println("\n--- UC10: Reduce ---");
+        int totalSeats = bogieObjects.stream()
+                .filter(b -> b.type.equals("Passenger"))
+                .map(b -> b.capacity)
+                .reduce(0, Integer::sum);
+        System.out.println("Total Passenger Seats: " + totalSeats);    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
