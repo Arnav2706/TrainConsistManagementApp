@@ -58,5 +58,51 @@ public class TrainApp {
         capacityMap.put("First Class", 24);
         for (Map.Entry<String, Integer> entry : capacityMap.entrySet()) {
             System.out.println(entry.getKey() + " -> Capacity: " + entry.getValue());
+        }
+        // === Prepare objects for UC7-UC10, UC14 ===
+        System.out.println("\n--- UC14: Custom Exception ---");
+        List<Bogie> bogieObjects = new ArrayList<>();
+        try {
+            bogieObjects.add(new Bogie("Sleeper", "Passenger", 72));
+            bogieObjects.add(new Bogie("AC Chair", "Passenger", 60));
+            bogieObjects.add(new Bogie("First Class", "Passenger", 24));
+            bogieObjects.add(new Bogie("General", "Passenger", 90));
+            // new Bogie("Invalid", "Passenger", 0); // Would throw exception
+        } catch (InvalidCapacityException e) {
+            System.out.println("Error: " + e.getMessage());
         }    }
+    public static void assignCargo(String shape, String cargo) {
+        if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
+            throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
+        }
+        System.out.println("Cargo assigned safely.");
+    }
+}
+
+class Bogie {
+    String name;
+    String type;
+    int capacity;
+    public Bogie(String name, String type, int capacity) throws InvalidCapacityException {
+        if (type.equals("Passenger") && capacity <= 0) {
+            throw new InvalidCapacityException("Capacity must be greater than 0 for Passenger bogies.");
+        }
+        this.name = name;
+        this.type = type;
+        this.capacity = capacity;
+    }
+}
+class GoodsBogie {
+    String shape;
+    String cargo;
+    public GoodsBogie(String shape, String cargo) {
+        this.shape = shape;
+        this.cargo = cargo;
+    }
+}
+class InvalidCapacityException extends Exception {
+    public InvalidCapacityException(String message) { super(message); }
+}
+class CargoSafetyException extends RuntimeException {
+    public CargoSafetyException(String message) { super(message); }
 }
