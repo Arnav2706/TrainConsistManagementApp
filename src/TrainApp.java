@@ -49,5 +49,14 @@ public class TrainApp {
         formation.add("Cargo");
         formation.add("Guard");
         formation.add("Sleeper"); // Duplicate ignored
-        System.out.println("Train Formation (LinkedHashSet): " + formation);    }
+        System.out.println("Train Formation (LinkedHashSet): " + formation);
+        // === UC6: HashMap (Map Bogie to Capacity) ===
+        System.out.println("\n--- UC6: HashMap ---");
+        Map<String, Integer> capacityMap = new HashMap<>();
+        capacityMap.put("Sleeper", 72);
+        capacityMap.put("AC Chair", 60);
+        capacityMap.put("First Class", 24);
+        for (Map.Entry<String, Integer> entry : capacityMap.entrySet()) {
+            System.out.println(entry.getKey() + " -> Capacity: " + entry.getValue());
+        }    }
 }
