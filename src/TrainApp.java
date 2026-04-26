@@ -152,7 +152,12 @@ public class TrainApp {
                 }
             }
         }
-        System.out.println("Bubble Sorted Capacities: " + Arrays.toString(capacities));    }
+        System.out.println("Bubble Sorted Capacities: " + Arrays.toString(capacities));
+        // === UC17: Arrays.sort() ===
+        System.out.println("\n--- UC17: Arrays.sort() ---");
+        String[] bogieNames = {"Sleeper", "First Class", "AC Chair", "General"};
+        Arrays.sort(bogieNames);
+        System.out.println("Alphabetically sorted names: " + Arrays.toString(bogieNames));    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
