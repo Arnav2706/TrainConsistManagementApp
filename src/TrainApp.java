@@ -40,5 +40,14 @@ public class TrainApp {
         consistList.add(2, "Pantry Car");
         consistList.removeFirst();
         consistList.removeLast();
-        System.out.println("Ordered Train Consist: " + consistList);    }
+        System.out.println("Ordered Train Consist: " + consistList);
+        // === UC5: LinkedHashSet (Preserve Insertion Order) ===
+        System.out.println("\n--- UC5: LinkedHashSet ---");
+        Set<String> formation = new LinkedHashSet<>();
+        formation.add("Engine");
+        formation.add("Sleeper");
+        formation.add("Cargo");
+        formation.add("Guard");
+        formation.add("Sleeper"); // Duplicate ignored
+        System.out.println("Train Formation (LinkedHashSet): " + formation);    }
 }
