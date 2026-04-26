@@ -76,7 +76,14 @@ public class TrainApp {
         List<Bogie> sortedBogies = new ArrayList<>(bogieObjects);
         sortedBogies.sort(Comparator.comparingInt(b -> b.capacity));
         System.out.println("Sorted by capacity:");
-        sortedBogies.forEach(b -> System.out.println(b.name + " (" + b.capacity + ")"));    }
+        sortedBogies.forEach(b -> System.out.println(b.name + " (" + b.capacity + ")"));
+        // === UC8: Stream Filtering ===
+        System.out.println("\n--- UC8: Stream Filtering ---");
+        List<Bogie> highCapacityBogies = bogieObjects.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
+        System.out.println("High Capacity Bogies (>60): ");
+        highCapacityBogies.forEach(b -> System.out.println(b.name));    }
     public static void assignCargo(String shape, String cargo) {
         if (shape.equals("Rectangular") && cargo.equals("Petroleum")) {
             throw new CargoSafetyException("Unsafe assignment: Petroleum cannot be assigned to Rectangular shape.");
